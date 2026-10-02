@@ -21,6 +21,8 @@ import { editOp } from '../../editor/editOPs';
 export interface SternaParameters extends ModuleMenuParameters {
   dfs?: boolean;
   rst?: boolean;
+  cwtour?: boolean;
+  ccwtour?: boolean;
   minKLs?: boolean;
   minKLsIterations?: number;
 }
@@ -132,6 +134,9 @@ export class SternaMenu extends ModuleMenu {
     register(this.params, 'minKLsIterations', 'sterna-minkls-iterations');
     register(this.params, 'dfs', 'sterna-depth-tree');
     register(this.params, 'rst', 'sterna-random-tree');
+    register(this.params, 'cwtour', 'sterna-clockwise');
+    register(this.params, 'ccwtour', 'sterna-counterclockwise');
+
 
     this.generatePrimaryButton = $('#generate-sterna-primary');
 
