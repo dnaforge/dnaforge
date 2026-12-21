@@ -30,7 +30,7 @@ export class Strand {
   constructor(
     nm: NucleotideModel,
     naType = nm.naType,
-    nucParams = nm.nucParams,
+    nucParams = naType == 'DNA' ? DNA : RNA,
   ) {
     this.owner = nm;
     this.scale = nm.scale;
@@ -163,7 +163,7 @@ export class Strand {
     if (N == 0) return;
 
     const linkers = n1.linkNucleotides(n2, N);
-    const s = new Strand(this.owner);
+    const s = new Strand(this.owner, this.naType, this.nucParams);
     s.isScaffold = this.isScaffold;
     s.addNucleotides(...linkers);
     s.isLinker = true;

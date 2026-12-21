@@ -52,7 +52,7 @@ export class NucleotideModel extends Model {
         return s.toJSON();
       }),
       scale: this.scale,
-      naType: this.naType,
+      naType: this.hybrid ? 'NA' : this.naType,
       selection: Array.from(this.selection).map((n: Nucleotide) => {
         return n.id;
       }),
@@ -232,7 +232,7 @@ export class NucleotideModel extends Model {
         const a3 = n.baseNormal;
         const bb = n.backboneCenter.clone().multiplyScalar(1 / this.scale);
 
-        const cm = bbToCoM(bb, a1, a3, this.naType).multiplyScalar(lenFactor);
+        const cm = bbToCoM(bb, a1, a3, s.naType).multiplyScalar(lenFactor);
 
         lines.push(
           cm
